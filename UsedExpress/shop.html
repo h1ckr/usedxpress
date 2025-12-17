@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UsedExpress Shop</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f2f8ff;
+    }
+
+    header {
+      background: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #cce0ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1e3a5f;
+      font-weight: 500;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    .nav-links a.sell-btn {
+      background: #1e90ff;
+      color: white;
+    }
+
+    .cart-icon {
+      font-weight: bold;
+      color: #1e90ff;
+    }
+
+    .main-layout {
+      display: flex;
+      padding: 2rem;
+      gap: 2rem;
+      max-width: 1400px;
+      margin: auto;
+    }
+
+  .sidebar {
+    width: 260px;
+    background: white;
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #d3e3fc;
+  }
+
+  .sidebar h4 {
+    margin-bottom: 0.5rem;
+    color: #1e3a5f;
+  }
+
+  /* Updated label for custom checkbox */
+  .sidebar label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.4rem 0;
+    font-size: 0.9rem;
+    color: #1e3a5f;
+    cursor: pointer;
+    position: relative;
+  }
+
+  /* Custom Checkbox */
+  .sidebar input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #1e90ff;
+    border-radius: 4px;
+    background-color: white;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .sidebar input[type="checkbox"]:checked {
+    background-color: #1e90ff;
+    border-color: #1e90ff;
+  }
+
+  .sidebar input[type="checkbox"]::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    width: 4px;
+    height: 9px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .sidebar input[type="checkbox"]:checked::after {
+    opacity: 1;
+  }
+
+  /* Range Slider */
+  .sidebar input[type="range"] {
+    width: 100%;
+  }
+
+  /* Price inputs */
+  .sidebar input[type="number"] {
+    width: 48%;
+    padding: 0.4rem;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+
+    .product-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f2f8ff 100%);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 119, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 5px solid #1e90ff;
+      border-left: 1px solid #d3e3fc;
+      border-right: 1px solid #d3e3fc;
+      border-bottom: 1px solid #d3e3fc;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative; /* key for the badge to stay inside */
+    }
+
+    .badge {
+      background: #ff4d4d;
+      color: white;
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 18px rgba(30, 144, 255, 0.15);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      background-color: white;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .product-card h4 {
+      margin: 0.5rem 0 0.25rem;
+      font-size: 1.1rem;
+      color: #1e3a5f;
+    }
+
+    .product-card p {
+      margin: 0.25rem 0;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .product-card .price {
+      color: #1e90ff;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .product-card button {
+      margin-top: 1rem;
+      padding: 0.5rem;
+      background: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .product-card button:hover {
+      background: #0072cc;
+    }
+
+    .search-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    #shopSearchBar {
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 220px;
+    }
+
+    #searchBtn {
+      background-color: #1e90ff;
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #searchBtn:hover {
+      background-color: #0072cc;
+    }
+    
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="img/logo.jpg" alt="UsedExpress" style="height: 40px;">
+  </div>
+  <div class="search-wrapper">
+    <input type="text" id="shopSearchBar" placeholder="Search products..." />
+    <button id="searchBtn">Search</button>
+  </div>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="login.html" class="sell-btn">Sell</a>
+    <a href="#" class="cart-icon">🛒 Cart</a>
+  </nav>
+</header>
+
+<main class="main-layout">
+  <aside class="sidebar">
+    <h4>Categories</h4>
+    <label><input type="checkbox" class="filter-category" value="electronics"> Electronics</label>
+    <label><input type="checkbox" class="filter-category" value="accessories"> Accessories</label>
+    <label><input type="checkbox" class="filter-category" value="furniture"> Furniture</label>
+    <label><input type="checkbox" class="filter-category" value="clothing"> Clothing</label>
+    <label><input type="checkbox" class="filter-category" value="phones"> Phones</label>
+    <label><input type="checkbox" class="filter-category" value="books"> Books</label>
+    <label><input type="checkbox" class="filter-category" value="vehicles"> Vehicles</label>
+
+    <h4 style="margin-top: 1rem;">Price</h4>
+    <input type="range" id="priceRange" min="0" max="20000" value="20000">
+    <div style="display: flex; justify-content: space-between;">
+      <input type="number" id="minPrice" placeholder="Min" value="0">
+      <input type="number" id="maxPrice" placeholder="Max" value="20000">
+    </div>
+  </aside>
+
+  <section class="product-grid">
+    <!-- product-card elements here -->
+    <div class="product-card" data-category="electronics" data-price="12999">
+    <img src="shop img/laptop.jpeg" alt="">
+    <h4>Gaming Laptop</h4>
+    <p>RTX 4060, 16GB RAM</p>
+    <p class="price">12999 MAD</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="product-card" data-category="furniture" data-price="299">
+    <span class="badge">New</span>
+    <img src="shop img/chair.jpeg" alt="">
+    <h4>Office Chair</h4>
+    <p>Ergonomic, Mesh Back</p>
+    <p class="price">299 MAD</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="product-card" data-category="accessories" data-price="799">
+    <img src="shop img/mouse.jpeg" alt="">
+    <h4>Gaming Mouse</h4>
+    <p>RGB Wired 12K DPI</p>
+    <p class="price">799 MAD</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="product-card" data-category="fashion" data-price="599">
+    <span class="badge">New</span>
+    <img src="shop img/packbag.jpeg" alt="">
+    <h4>Leather Backpack</h4>
+    <p>Genuine, Stylish</p>
+    <p class="price">599 MAD</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="product-card" data-category="phones" data-price="9500">
+    <img src="shop img/iPhone 13 Pro Max Sierra blue.jpeg" alt="">
+    <h4>iPhone 13 Pro</h4>
+    <p>256GB, Graphite</p>
+    <p class="price">9500 MAD</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="product-card" data-category="books" data-price="150">
+    <img src="shop img/book.jpeg" alt="">
+    <h4>Atomic Habits</h4>
+    <p>Paperback Edition</p>
+    <p class="price">150 MAD</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="product-card" data-category="electronics" data-price="2000">
+    <span class="badge">New</span>
+    <img src="img/Iphone 11 used.jpg" alt="">
+    <h4>Iphone 11</h4>
+    <p>128GB,8GB RAM</p>
+    <p class="price">2000 MAD</p>
+    <button>Add to Cart</button>
+  </div>
+
+
+  <div class="product-card" data-category="electronics" data-price="2000">
+    <span class="badge">Hot</span>
+    <img src="shop img/ipad.jpeg" alt="">
+    <h4>iPad</h4>
+    <p>256GB,8GB RAM</p>
+    <p class="price">2299 MAD</p>
+    <button>Add to Cart</button>
+  </div>
+
+
+
+  <div class="product-card" data-category="electronics" data-price="2000">
+    <span class="badge">Hot</span>
+    <img src="shop img/headphones.jpeg" alt="">
+    <h4>Sony Headphones</h4>
+    <p>Noise Cancelling</p>
+    <p class="price">1199 MAD</p>
+    <button>Add to Cart</button>
+  </div>
+
+
+
+  <div class="product-card" data-category="electronics" data-price="2000">
+    <img src="shop img/nike shoe.jpeg" alt="">
+    <h4>Nike Air Max</h4>
+    <p>Lightly Used</p>
+    <p class="price">699 MAD</p>
+    <button>Add to Cart</button>
+  </div>
+
+
+  </section>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const checkboxes = document.querySelectorAll(".filter-category");
+  const priceSlider = document.getElementById("priceRange");
+  const minInput = document.getElementById("minPrice");
+  const maxInput = document.getElementById("maxPrice");
+  const searchBar = document.getElementById("shopSearchBar");
+  const searchBtn = document.getElementById("searchBtn");
+  const productCards = document.querySelectorAll(".product-card");
+
+  const params = new URLSearchParams(window.location.search);
+  const urlCategory = params.get("category")?.toLowerCase();
+  const searchTerm = params.get("search")?.toLowerCase() || "";
+
+  if (searchBar && searchTerm) searchBar.value = searchTerm;
+  if (urlCategory) {
+    const checkbox = document.querySelector(`.filter-category[value="${urlCategory}"]`);
+    if (checkbox) checkbox.checked = true;
+  }
+
+  const filterProducts = () => {
+    const selectedCategories = Array.from(checkboxes)
+      .filter(cb => cb.checked)
+      .map(cb => cb.value.toLowerCase());
+
+    const min = parseFloat(minInput.value) || 0;
+    const max = parseFloat(maxInput.value) || 20000;
+    const keyword = searchBar?.value.toLowerCase().trim();
+
+    productCards.forEach(card => {
+      const cat = card.getAttribute("data-category").toLowerCase();
+      const price = parseFloat(card.getAttribute("data-price"));
+      const textMatch = card.innerText.toLowerCase().includes(keyword);
+      const catMatch = selectedCategories.length === 0 || selectedCategories.includes(cat);
+      const priceMatch = price >= min && price <= max;
+
+      card.style.display = (catMatch && priceMatch && textMatch) ? "flex" : "none";
+    });
+  };
+
+  checkboxes.forEach(cb => cb.addEventListener("change", filterProducts));
+  priceSlider.addEventListener("input", () => {
+    maxInput.value = priceSlider.value;
+    filterProducts();
+  });
+  minInput.addEventListener("input", filterProducts);
+  maxInput.addEventListener("input", filterProducts);
+  searchBtn.addEventListener("click", filterProducts);
+  searchBar.addEventListener("keypress", e => {
+    if (e.key === "Enter") filterProducts();
+  });
+
+  filterProducts();
+});
+</script>
+
+</body>
+</html>
